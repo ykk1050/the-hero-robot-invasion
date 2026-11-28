@@ -591,6 +591,12 @@
         .notice-card p { margin: 0 0 10px; font-size: 1.12rem; line-height: 1.6; word-break: keep-all; }
         .notice-card p b { color: #fbd38d; font-weight: normal; }
         .notice-card .notice-sub { font-size: 0.98rem; color: #a0aec0; }
+        .notice-list { margin: 0 0 8px; padding: 10px 12px; list-style: none; text-align: left; border-radius: 12px; background: rgba(0, 0, 0, 0.25); }
+        .notice-list li { margin: 0 0 6px; font-size: 1rem; line-height: 1.5; word-break: keep-all; }
+        .notice-list li:last-child { margin-bottom: 0; }
+        .notice-list b { color: #fbd38d; font-weight: normal; }
+        .notice-pair { display: inline-block; margin: 2px 6px 0 0; padding: 1px 8px; border-radius: 8px; background: rgba(246, 173, 85, 0.16); font-size: 0.9rem; }
+        @media (max-width: 560px) { .notice-card { padding: 16px 14px 14px; } .notice-card p { font-size: 1rem; } .notice-list li { font-size: 0.9rem; } }
         .notice-check {
             display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 4px 12px; margin: 4px 0 10px;
             font-size: 1.05rem; color: #cbd5e0; cursor: pointer; user-select: none;
@@ -797,12 +803,21 @@
     </div>
 
     <!-- 공지 팝업 (시작 화면에서 한 번 뜸, '다시 보지 않기' 가능) -->
-    <div id="notice-modal" data-notice="season2-2026-11" role="dialog" aria-modal="true" aria-labelledby="notice-title">
+    <div id="notice-modal" data-notice="season2-start" role="dialog" aria-modal="true" aria-labelledby="notice-title">
         <div class="notice-card">
-            <div class="notice-title" id="notice-title">📢 알려 드려요!</div>
-            <p>이번 주말(<b>11월 28~29일</b>) <b>밸런스 패치</b>가 있어요.<br>
-               강화 균형을 새로 맞추고 <b>새 시즌 랭킹</b>이 시작돼요.</p>
-            <p class="notice-sub">지금까지의 기록은 시즌 1로 마무리되고,<br>새 시즌은 모두 0부터 겨뤄요.</p>
+            <div class="notice-title" id="notice-title">🏆 시즌 2 시작!</div>
+            <p><b>강화 균형 패치</b>와 함께 <b>새 시즌 랭킹</b>이 시작됐어요.</p>
+            <p class="notice-sub">시즌 1 기록은 마무리되고, 시즌 2는 모두 0부터 겨뤄요.</p>
+            <ul class="notice-list">
+                <li>🤖 <b>새 로봇 4종</b>이 나와요. 로봇마다 잘 통하는 강화가 달라요.<br>
+                    <span class="notice-pair">⚔️ 공격력 → 철갑 로봇</span> <span class="notice-pair">💥 다중 사격 → 떼 로봇</span>
+                    <span class="notice-pair">⚡ 연사력 → 날쌘 로봇</span> <span class="notice-pair">❤️ 체력 → 포탑 로봇</span></li>
+                <li>♾️ 강화에는 <b>최대치가 없어요.</b></li>
+                <li>⚡ 연사력은 고를수록 조금씩 덜 빨라져요.</li>
+                <li>💥 다중 사격으로 늘어난 총알은 <b>70% 세기</b>예요.</li>
+                <li>❤️ 체력 강화는 <b>받는 피해도 줄여</b> 줘요.</li>
+                <li>🧠 한 가지만 찍지 말고, 나오는 로봇을 보고 골라 찍으면 <b>훨씬 오래</b> 버텨요!</li>
+            </ul>
             <label class="notice-check"><input type="checkbox" id="notice-hide"> 다시 보지 않기</label>
             <button type="button" class="notice-ok" onclick="closeNotice()">확인</button>
         </div>
@@ -834,7 +849,7 @@
             <button onclick="closeRankingModal()" aria-label="닫기" style="float: right; background: none; border: none; color: #e2e8f0; font-size: 1.8rem; line-height: 1; cursor: pointer; padding: 0 4px;">✕</button>
             <h2 style="color: #a18cd1; margin-top: 0;">🏆 글로벌 랭킹</h2>
             <p style="color: #888; font-size: 0.9rem; margin-bottom: 15px; text-align: center;">다른 요원들과 기록을 겨뤄 보세요! 단어를 골라 나만의 닉네임을 만들어요.</p>
-            <div class="notice-banner"><b>📢 예고</b><span>이번 주말(11월 28~29일) <b>밸런스 패치</b>가 있어요! 강화 균형을 새로 맞추고 <b>새 시즌 랭킹</b>이 시작돼요. 지금까지의 기록은 시즌 1로 마무리되고, 새 시즌은 모두 0부터 겨뤄요.</span></div>
+            <div class="notice-banner"><b>🏆 시즌 2</b><span><b>강화 균형 패치</b>와 함께 새 시즌이 시작됐어요! 모두 0부터 겨뤄요. 로봇마다 잘 통하는 강화가 다르니, 나오는 로봇을 보고 골라 찍어 보세요.</span></div>
 
             <!-- 닉네임 만들기 (단어 4개 조합) -->
             <div style="background: linear-gradient(145deg, #e6fffa, #b2f5ea); border: 2px solid #38b2ac; border-radius: 15px; padding: 15px; margin-bottom: 20px; text-align: center; color: #234e52;">
@@ -903,9 +918,9 @@
     <audio id="sfx-fixed" src="sounds/boss_fixed.mp3" preload="auto"></audio>
     <audio id="sfx-tank" src="sounds/tank_move.mp3" preload="auto"></audio>
 
-  <script src="js/crew.js?v=0.043"></script>
-  <script src="js/boss.js?v=0.043"></script>
-  <script src="js/robots.js?v=0.043"></script>
+  <script src="js/crew.js?v=0.044"></script>
+  <script src="js/boss.js?v=0.044"></script>
+  <script src="js/robots.js?v=0.044"></script>
 
   <script>
             function formatTime(ms) {
@@ -1017,7 +1032,7 @@
         // 서버(server/Code.gs)는 번호만 받아 글자를 직접 만들고, 기기 열쇠로 닉네임 주인을 확인함.
         // RANK_URL을 비우면 랭킹 버튼을 눌러도 "준비 중"만 보임. 주소 뒤에 ?ranktest=1을 붙이면 서버 대신 이 기기에만 저장해 시험할 수 있음.
         const RANK_URL = "https://script.google.com/macros/s/AKfycbxkuuUzYeio4SRtel4D6q9r0tzwMJ8lXba9aDz0qs49ESnTQ5gY1O53E7fxbvQYmAeb/exec";
-        const RANK_SEASON = 1;   // server/Code.gs의 SEASON과 같아야 함
+        const RANK_SEASON = 2;   // server/Code.gs의 SEASON과 같아야 함
         const RANK_TEST = /[?&]ranktest=1/.test(location.search);
 
         // 단어는 번호로 저장되므로 맨 뒤에 덧붙이기만 할 것 (순서 변경·삭제 금지, 서버 Code.gs와 같아야 함)
@@ -1110,11 +1125,12 @@
         function getPendingResults() {
             const list = localStorageHelper.load('rankPending');
             const now = Date.now();
-            return Array.isArray(list) ? list.filter(r => r && r.ticket && now - (r.at || 0) < PENDING_MAX_AGE) : [];
+            return Array.isArray(list) ? list.filter(r => r && r.ticket && r.season === RANK_SEASON && now - (r.at || 0) < PENDING_MAX_AGE) : [];   // 지난 시즌 판은 올리지 않음
         }
 
         function addPendingResult(result) {
             if (!result.ticket) return;
+            result.season = RANK_SEASON;
             // 좋은 기록 순으로 10개까지만 보관
             const list = [...getPendingResults(), result]
                 .sort((a, b) => (b.problems - a.problems) || (b.survival - a.survival))

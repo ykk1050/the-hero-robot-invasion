@@ -20,7 +20,7 @@
 //  - 새 시즌을 시작하려면 → 아래 SEASON과 게임(index.html)의 RANK_SEASON을 같이 1 올리세요.
 //    지난 시즌 줄은 랭킹에 안 보임.
 
-const SEASON = 1;
+const SEASON = 2;   // 2026-11-28 시즌 2 시작 (강화 균형 패치 0.044)
 const SHEET_NAME = 'Ranking';      // 새 랭킹 탭
 const LEGACY_SHEET = 'RankData';   // 예전 랭킹 탭 (읽기만 함)
 
@@ -93,6 +93,18 @@ function toCount(value) {
   var n = Number(value);
   if (value === null || value === undefined || value === '' || typeof value === 'boolean' || !isFinite(n) || n < 0) return null;
   return Math.floor(n);
+}
+
+// 새 시즌 첫 기록이 지난 시즌 줄을 덮어쓰기 전에, 랭킹 탭을 '시즌 N 기록' 탭으로 한 번 복사해 둠
+function keepLastSeason(sheet) {
+  if (SEASON <= 1) return;
+  var props = PropertiesService.getScriptProperties();
+  var key = 'archived_season_' + (SEASON - 1);
+  if (props.getProperty(key)) return;
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var name = '시즌 ' + (SEASON - 1) + ' 기록';
+  if (!ss.getSheetByName(name)) sheet.copyTo(ss).setName(name);
+  props.setProperty(key, String(Date.now()));
 }
 
 function getSheet() {
@@ -289,13 +301,14 @@ function doPost(e) {
     lock.waitLock(10000);
     locked = true;
     var sheet = getSheet();
+    keepLastSeason(sheet);
     var values = sheet.getDataRange().getValues();
     var index = findRow(values, name);
     var now = Date.now();
 
     if (index < 0) {
       if (!allowNewName(ownerHash)) return fail('TOO_MANY', '지금은 새 닉네임을 만들 수 없어요. 잠시 후 다시 해 주세요.');
-      var legacy = takeLegacyRecords(data.legacy);
+      var legacy = SEASON === 1 ? takeLegacyRecords(data.legacy) : { level: 0, problems: 0, survival: 0, combo: 0, found: false };   // 예전 기록 옮기기는 시즌 1에서만
       sheet.appendRow([name, Math.max(rec.level, legacy.level), Math.max(rec.problems, legacy.problems),
                        Math.max(rec.survival, legacy.survival), Math.max(rec.combo, legacy.combo),
                        text, ownerHash, isClaim ? 0 : now, new Date().toISOString(), SEASON]);   // 닉네임만 정할 때는 바로 이어지는 기록 저장을 막지 않게 0
