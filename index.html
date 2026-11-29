@@ -659,7 +659,7 @@
         }
         #start-screen .credit-line a { color: #4fd1c5; }
     </style>
-    <link rel="stylesheet" href="css/luxe.css?v=0.047">
+    <link rel="stylesheet" href="css/luxe.css?v=0.048">
     <script src="version.js"></script>
 </head>
  <body>
@@ -789,6 +789,27 @@
     </div>
    </div>
 
+    <!-- 인트로 영상 (처음 한 번. 건너뛰기 가능, 끝나면 마지막 장면 반복) -->
+    <div id="intro" class="show" role="dialog" aria-label="인트로 영상">
+        <video id="intro-video" playsinline webkit-playsinline preload="auto" src="media/intro.mp4?v=0.048"></video>
+        <div id="intro-gate">
+            <div class="kicker">AVERAGE GUARDIAN 2</div>
+            <h2>평균의 수호자 2</h2>
+            <button type="button" id="intro-play">화면을 터치하면 시작</button>
+        </div>
+        <button type="button" id="intro-skip">건너뛰기</button>
+        <div id="intro-hint">계속하려면 아무 조작이나 하세요</div>
+        <div id="intro-confirm">
+            <div class="intro-card" role="alertdialog" aria-labelledby="intro-confirm-title">
+                <div class="intro-q" id="intro-confirm-title">건너뛰시겠습니까?</div>
+                <div class="intro-btns">
+                    <button type="button" id="intro-yes">건너뛰기</button>
+                    <button type="button" id="intro-no">계속 보기</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- 시작 화면 -->
     <div id="start-screen">
         <div class="kicker">AVERAGE GUARDIAN</div>
@@ -798,6 +819,7 @@
         <div id="crew-picker"></div>
         <div id="crew-guide"></div>
         <button class="start-btn" onclick="checkNameAndStart()">작전 개시</button>
+        <button type="button" id="intro-replay" class="intro-replay" onclick="startIntro()">인트로 다시 보기</button>
         <div class="credit-line">
             Created by gamtudyssam using AI · <span class="version-text"></span>
             · <a href="credits.html" target="_blank" rel="noopener">출처와 라이선스</a>
@@ -920,9 +942,9 @@
     <audio id="sfx-fixed" src="sounds/boss_fixed.mp3" preload="auto"></audio>
     <audio id="sfx-tank" src="sounds/tank_move.mp3" preload="auto"></audio>
 
-  <script src="js/crew.js?v=0.047"></script>
-  <script src="js/boss.js?v=0.047"></script>
-  <script src="js/robots.js?v=0.047"></script>
+  <script src="js/crew.js?v=0.048"></script>
+  <script src="js/boss.js?v=0.048"></script>
+  <script src="js/robots.js?v=0.048"></script>
 
   <script>
         let bgCache = null;
@@ -2470,12 +2492,77 @@
             if (document.getElementById('notice-hide').checked) store.setItem('noticeHidden', m.dataset.notice);
             m.classList.remove('show');
         }
-        (function showNotice() {
+        function showNotice() {
             const m = document.getElementById('notice-modal');
             if (store.getItem('noticeHidden') === m.dataset.notice) return;
             m.classList.add('show');
             m.addEventListener('pointerdown', ev => { if (ev.target === m) closeNotice(); });   // 바깥을 눌러도 닫힘
-        })();
+        }
+
+        // 인트로 영상: 처음 한 번만 자동으로 보여 줌. 건너뛰기(확인 창) 가능, 끝나면 마지막 장면을 반복하고 아무 조작이나 하면 시작 화면으로.
+        const INTRO_LOOP_FROM = 14.2;   // 제목이 나온 뒤 이 지점부터 끝까지를 반복
+        const introEl = document.getElementById('intro');
+        const introVideo = document.getElementById('intro-video');
+        let introPhase = 'off';   // off | gate | play | confirm | loop
+        let introShownNotice = false;
+        function introSet(phase) {
+            introPhase = phase;
+            introEl.dataset.phase = phase;
+        }
+        function finishIntro() {
+            if (introPhase === 'off') return;
+            introSet('off');
+            introEl.classList.remove('show');
+            try { introVideo.pause(); } catch (e) {}
+            store.setItem('introSeen', '1');
+            if (!introShownNotice) { introShownNotice = true; showNotice(); }
+        }
+        function startIntro() {
+            introVideo.currentTime = 0;
+            introEl.classList.add('show');
+            introSet('gate');
+        }
+        function playIntro() {
+            introSet('play');
+            const p = introVideo.play();
+            if (p && p.catch) p.catch(() => finishIntro());   // 재생이 막히면 멈추지 말고 시작 화면으로
+        }
+        introVideo.addEventListener('ended', () => {
+            if (introPhase === 'off') return;
+            introVideo.currentTime = INTRO_LOOP_FROM;
+            introVideo.play().catch(() => {});
+        });
+        introVideo.addEventListener('timeupdate', () => {
+            if (introPhase === 'play' && introVideo.currentTime >= INTRO_LOOP_FROM) introSet('loop');
+        });
+        introVideo.addEventListener('error', finishIntro);
+        document.getElementById('intro-play').addEventListener('click', playIntro);
+        document.getElementById('intro-skip').addEventListener('click', () => {
+            if (introPhase === 'gate' || introPhase === 'loop') { finishIntro(); return; }
+            if (introPhase !== 'play') return;
+            introVideo.pause();
+            introSet('confirm');
+        });
+        document.getElementById('intro-yes').addEventListener('click', finishIntro);
+        document.getElementById('intro-no').addEventListener('click', () => {
+            playIntro();
+        });
+        introEl.addEventListener('pointerdown', ev => {
+            if (introPhase === 'loop' && !ev.target.closest('#intro-skip')) finishIntro();
+        });
+        window.addEventListener('keydown', ev => {
+            if (introPhase === 'loop') finishIntro();
+            else if (introPhase === 'confirm' && ev.key === 'Escape') playIntro();
+        });
+        // 이미 본 기기, 시험(?ranktest=1), 자동 점검 봇(webdriver)에서는 바로 시작 화면으로
+        if (store.getItem('introSeen') === '1' || RANK_TEST || /[?&]nointro=1/.test(location.search) || navigator.webdriver) {
+            introSet('off');
+            introEl.classList.remove('show');
+            introShownNotice = true;
+            showNotice();
+        } else {
+            introSet('gate');
+        }
         setupCrewGestures();
         setupTanks();
         setupBossIntro();
