@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>평균의 수호자</title>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Jua&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700;900&display=swap');
 
         * {
             box-sizing: border-box;
@@ -659,6 +659,7 @@
         }
         #start-screen .credit-line a { color: #4fd1c5; }
     </style>
+    <link rel="stylesheet" href="css/luxe.css?v=0.047">
     <script src="version.js"></script>
 </head>
  <body>
@@ -676,30 +677,30 @@
                     </div>
                     <!-- 상세 스탯 패널 추가 -->
                     <div class="stats-panel">
-                        <div>닉네임: <span id="user-nickname" style="color:#4fd1c5">알 수 없음</span></div>
-                        <div>난이도: <span id="diff-display" style="color:#4fd1c5">평화</span></div>
-                        <div style="font-size: 0.8rem; margin-top:5px; color:#aaa;">
-                            ⚔️ 내 공격력: <span id="stat-dmg">25</span> <br>
-                            ⚡ 연사속도: <span id="stat-spd">1.25</span>/s <br>
-                            🏹 발사체수: <span id="stat-cnt">1</span> <br>
-                            👾 적 공격력: <span id="enemy-dmg" style="color:#f56565">30/초</span> <br>
-                            📊 내 강화 평균: <span id="up-avg" style="color:#fbd38d">아직 없음</span> <br>
-                            🤖 구한 로봇: <span id="rescue-count" style="color:#68d391">0</span> <br>
-                            👑 보스: <span id="boss-info" style="color:#d6bcfa">정답 5개 뒤</span> <br>
-                            ⏳ 최장생존: <span id="max-time" style="color:#ffd700">00:00</span>
+                        <div class="st who"><span>닉네임</span><b id="user-nickname">알 수 없음</b></div>
+                        <div class="st who"><span>난이도</span><b id="diff-display">평화</b></div>
+                        <div class="st-list">
+                            <div class="st"><span>공격력</span><b id="stat-dmg">25</b></div>
+                            <div class="st"><span>연사속도</span><b><span id="stat-spd">1.25</span>/s</b></div>
+                            <div class="st"><span>발사체 수</span><b id="stat-cnt">1</b></div>
+                            <div class="st"><span>적 공격력</span><b id="enemy-dmg" style="color:#f08a80">30/초</b></div>
+                            <div class="st"><span>강화 평균</span><b id="up-avg" style="color:#e6c36a">아직 없음</b></div>
+                            <div class="st"><span>구한 로봇</span><b id="rescue-count" style="color:#7fdca0">0</b></div>
+                            <div class="st"><span>보스</span><b id="boss-info" style="color:#c4b0f0">정답 5개 뒤</b></div>
+                            <div class="st"><span>최장 생존</span><b id="max-time" style="color:#e6c36a">00:00</b></div>
                         </div>
                     </div>
                 </div>
                 <div class="currency-display">
-                    <span>💰</span><span id="goldDisplay">0</span>
+                    <span class="coin" aria-hidden="true"></span><span id="goldDisplay">0</span>
                 </div>
             </div>
 
             <!-- 중앙 상단 타이머 및 닉네임 추가 -->
-            <div id="timer-display" style="position:absolute; top:15px; left:50%; transform:translateX(-50%); font-size:2rem; font-weight:bold; text-shadow:0 0 5px black; pointer-events:none;">
+            <div id="timer-display">
                 00:00
             </div>
-            <div id="nickname-display" style="position:absolute; top:50px; left:50%; transform:translateX(-50%); font-size:1.2rem; font-weight:bold; color:#4fd1c5; text-shadow:0 0 3px black; pointer-events:none;">
+            <div id="nickname-display">
                 닉네임: 알 수 없음
             </div>
 
@@ -721,27 +722,27 @@
                 </div>
             </div>
 
-            <button class="rank-button" onclick="openRankingModal()">🏆 랭킹</button>
+            <button class="rank-button" onclick="openRankingModal()">랭킹</button>
             <button class="shop-button" onclick="game.toggleShop()">상점</button>
         </div>
     </div>
 
     <!-- 우측 사이드바 (문제 영역) -->
     <div id="sidebar">
-        <div class="sidebar-header">로봇 구조 지원실</div>
+        <div class="sidebar-header"><small>ROBOT RESCUE</small>로봇 구조 지원실</div>
 
         <!-- 학습 통계 패널 추가 -->
         <div class="math-stats">
-            <div class="stat-row"><span>🔢 총 문제 수 (누적)</span><span id="stat-total-problems">0</span></div>
-            <div class="stat-row"><span>✏️ 총 풀이 시도 (누적)</span><span id="stat-attempts">0</span></div>
-            <div class="stat-row"><span>⭕ 총 정답 (누적)</span><span id="stat-correct">0</span></div>
-            <div class="stat-row"><span>❌ 총 오답 (누적)</span><span id="stat-wrong">0</span></div>
-            <div class="stat-row"><span>🔥 현재 게임 연속 정답</span><span id="stat-combo" style="color:#f6ad55">0</span></div>
-            <div class="stat-row"><span>🏆 역대 최고 연속 정답</span><span id="stat-max-combo">0</span></div>
-            <div class="stat-row"><span>📊 정답률 (누적)</span><span id="stat-accuracy">0%</span></div>
+            <div class="stat-row"><span>총 문제 수 (누적)</span><span id="stat-total-problems">0</span></div>
+            <div class="stat-row"><span>총 풀이 시도 (누적)</span><span id="stat-attempts">0</span></div>
+            <div class="stat-row"><span>총 정답 (누적)</span><span id="stat-correct">0</span></div>
+            <div class="stat-row"><span>총 오답 (누적)</span><span id="stat-wrong">0</span></div>
+            <div class="stat-row"><span>현재 게임 연속 정답</span><span id="stat-combo" style="color:#f6ad55">0</span></div>
+            <div class="stat-row"><span>역대 최고 연속 정답</span><span id="stat-max-combo">0</span></div>
+            <div class="stat-row"><span>정답률 (누적)</span><span id="stat-accuracy">0%</span></div>
         </div>
 
-        <hr style="border: 0; border-top: 1px solid #4a5568; margin: 15px 0;">
+        <hr>
 
         <!-- 퀴즈 모드 -->
         <div id="quiz-container">
@@ -768,14 +769,14 @@
                 <button onclick="submitAnswer()" class="submit">제출</button>
             </div>
 
-            <p class="keypad-tip" style="font-size: 0.9rem; color: #aaa; text-align: center;">
+            <p class="keypad-tip">
                 정답을 맞히면 캐릭터를 업그레이드할 수 있습니다!
             </p>
    </div>
 
         <!-- 보스 방어막: 에너지 고르게 나누기 -->
         <div id="boss-panel">
-            <div class="boss-title">⚠️ 들쭉날쭉 보스의 방어막!</div>
+            <div class="boss-title">들쭉날쭉 보스의 방어막</div>
             <div class="boss-sub">에너지 통의 높이를 <b>모두 똑같이</b> 만들어요</div>
             <div id="tank-row"></div>
             <div id="tank-msg"></div>
@@ -783,13 +784,14 @@
 
         <!-- 업그레이드 선택 모드 -->
         <div id="upgrade-container">
-            <div style="text-align:center; color:#4fd1c5; margin-bottom:10px;">보상을 선택하세요!</div>
+            <div class="upgrade-lead">보상을 선택하세요</div>
             <!-- 동적 생성 -->
     </div>
    </div>
 
     <!-- 시작 화면 -->
     <div id="start-screen">
+        <div class="kicker">AVERAGE GUARDIAN</div>
         <h1>평균의 수호자</h1>
         <p class="story">우주 로봇들이 <b>치우침 바이러스</b>에 걸려 에너지가 한쪽으로 쏠렸어요.<br>
             평균의 힘으로 에너지를 <b>고르게</b> 되돌려 로봇들을 구해 주세요!</p>
@@ -805,7 +807,7 @@
     <!-- 공지 팝업 (시작 화면에서 한 번 뜸, '다시 보지 않기' 가능) -->
     <div id="notice-modal" data-notice="season2-start" role="dialog" aria-modal="true" aria-labelledby="notice-title">
         <div class="notice-card">
-            <div class="notice-title" id="notice-title">🏆 시즌 2 시작!</div>
+            <div class="notice-title" id="notice-title">시즌 2 시작</div>
             <p><b>강화 균형 패치</b>와 함께 <b>새 시즌 랭킹</b>이 시작됐어요.</p>
             <p class="notice-sub">시즌 1 기록은 마무리되고, 시즌 2는 모두 0부터 겨뤄요.</p>
             <ul class="notice-list">
@@ -826,38 +828,38 @@
     <!-- 상점 모달 -->
     <div id="shop-modal" class="modal-overlay">
         <div class="modal-content">
-            <h2 style="color: gold; margin-top: 0;">보급 상점</h2>
-            <p>보유 골드: <span id="shop-gold">0</span></p>
+            <h2 class="modal-title">보급 상점</h2>
+            <p class="shop-gold-line">보유 골드 <b id="shop-gold">0</b></p>
             <div class="shop-grid">
                 <div class="shop-item" onclick="buySkill('bomb', 100)">
-                    <div style="font-size: 30px;">💫</div><div>구조 파동</div><div style="color:gold">100G</div>
+                    <div style="font-size: 30px;">💫</div><div>구조 파동</div><div class="price">100G</div>
             </div>
                 <div class="shop-item" onclick="buySkill('heal', 50)">
-                    <div style="font-size: 30px;">❤️</div><div>긴급 회복</div><div style="color:gold">50G</div>
+                    <div style="font-size: 30px;">❤️</div><div>긴급 회복</div><div class="price">50G</div>
         </div>
                 <div class="shop-item" onclick="buySkill('shield', 150)">
-                    <div style="font-size: 30px;">🛡️</div><div>무적 방패</div><div style="color:gold">150G</div>
+                    <div style="font-size: 30px;">🛡️</div><div>무적 방패</div><div class="price">150G</div>
     </div>
             </div>
-            <button onclick="game.toggleShop()" style="margin-top: 20px; padding: 10px 30px; background: #4a5568; border:none; color:white; border-radius: 5px; cursor:pointer;">닫기</button>
+            <button class="modal-close" onclick="game.toggleShop()">닫기</button>
     </div>
   </div>
 
     <!-- 랭킹 모달 -->
     <div id="rank-modal" class="modal-overlay">
-        <div class="modal-content" style="width: 600px; max-height: 80vh; overflow-y: auto;">
-            <button onclick="closeRankingModal()" aria-label="닫기" style="float: right; background: none; border: none; color: #e2e8f0; font-size: 1.8rem; line-height: 1; cursor: pointer; padding: 0 4px;">✕</button>
-            <h2 style="color: #a18cd1; margin-top: 0;">🏆 글로벌 랭킹</h2>
-            <p style="color: #888; font-size: 0.9rem; margin-bottom: 15px; text-align: center;">다른 요원들과 기록을 겨뤄 보세요! 단어를 골라 나만의 닉네임을 만들어요.</p>
-            <div class="notice-banner"><b>🏆 시즌 2</b><span><b>강화 균형 패치</b>와 함께 새 시즌이 시작됐어요! 모두 0부터 겨뤄요. 로봇마다 잘 통하는 강화가 다르니, 나오는 로봇을 보고 골라 찍어 보세요.</span></div>
+        <div class="modal-content rank-modal">
+            <button class="rank-x" onclick="closeRankingModal()" aria-label="닫기">✕</button>
+            <h2 class="modal-title">글로벌 랭킹</h2>
+            <p class="rank-sub">다른 요원들과 기록을 겨뤄 보세요! 단어를 골라 나만의 닉네임을 만들어요.</p>
+            <div class="notice-banner"><b>시즌 2</b><span><b>강화 균형 패치</b>와 함께 새 시즌이 시작됐어요! 모두 0부터 겨뤄요. 로봇마다 잘 통하는 강화가 다르니, 나오는 로봇을 보고 골라 찍어 보세요.</span></div>
 
             <!-- 닉네임 만들기 (단어 4개 조합) -->
-            <div style="background: linear-gradient(145deg, #e6fffa, #b2f5ea); border: 2px solid #38b2ac; border-radius: 15px; padding: 15px; margin-bottom: 20px; text-align: center; color: #234e52;">
-                <div id="currentUsername" style="font-size: 1rem; color: #2c7a7b;">현재 닉네임: 없음</div>
+            <div class="nick-box">
+                <div id="currentUsername">현재 닉네임: 없음</div>
                 <div class="my-nick-list" id="myNickList"></div>
                 <div class="nick-slots" id="nickSlots"></div>
                 <div class="nick-words" id="nickWords"></div>
-                <button class="nick-spin-btn" id="nickSpinBtn" onclick="spinAllNick()">🎰 모두 돌리기</button>
+                <button class="nick-spin-btn" id="nickSpinBtn" onclick="spinAllNick()">모두 돌리기</button>
                 <div class="nick-preview" id="nickPreview">단어 네 개를 골라 닉네임을 만들어 보세요</div>
                 <div class="nick-status" id="nickStatus"></div>
                 <button class="username-save-btn" id="usernameSaveBtn" onclick="saveUsername()" disabled>이 닉네임으로 정하기</button>
@@ -865,38 +867,38 @@
             </div>
 
             <!-- 랭킹 탭 -->
-            <div style="display: flex; gap: 10px; margin-bottom: 20px; justify-content: center;">
-                <button onclick="switchRankingTab('level', this)" class="ranking-tab active" style="padding: 10px 20px; background: #e2e8f0; border: none; border-radius: 10px; font-weight: bold; cursor: pointer; transition: all 0.2s;">최고 레벨</button>
-                <button onclick="switchRankingTab('problems', this)" class="ranking-tab" style="padding: 10px 20px; background: #e2e8f0; border: none; border-radius: 10px; font-weight: bold; cursor: pointer; transition: all 0.2s;">최다 문제 해결</button>
-                <button onclick="switchRankingTab('survival', this)" class="ranking-tab" style="padding: 10px 20px; background: #e2e8f0; border: none; border-radius: 10px; font-weight: bold; cursor: pointer; transition: all 0.2s;">최장 생존</button>
+            <div class="rank-tabs">
+                <button onclick="switchRankingTab('level', this)" class="ranking-tab active">최고 레벨</button>
+                <button onclick="switchRankingTab('problems', this)" class="ranking-tab">최다 문제 해결</button>
+                <button onclick="switchRankingTab('survival', this)" class="ranking-tab">최장 생존</button>
             </div>
 
             <!-- 내 순위 박스 -->
-            <div id="myRankBox" style="display: none; background: linear-gradient(135deg, #667eea, #764ba2); color: white; padding: 15px; border-radius: 10px; margin-bottom: 15px; text-align: center;">
-                <div style="font-size: 0.9rem; opacity: 0.9; margin-bottom: 5px;">내 순위</div>
-                <div style="font-size: 1.5rem; font-weight: bold;" id="myRankNumber">-</div>
-                <div style="font-size: 1rem; margin-top: 5px;" id="myRankValue">-</div>
+            <div id="myRankBox" style="display: none;">
+                <div class="mr-label">내 순위</div>
+                <div class="mr-num" id="myRankNumber">-</div>
+                <div class="mr-val" id="myRankValue">-</div>
             </div>
 
             <!-- 랭킹 리스트 -->
             <div id="rank-list-container">
-                <table style="width: 100%; border-collapse: collapse; margin-top: 20px;">
+                <table class="rank-table main">
                     <thead>
                         <tr>
-                            <th style="background: linear-gradient(135deg, #667eea, #764ba2); color: white; padding: 15px; text-align: left; font-size: 1rem; width: 80px;">순위</th>
-                            <th style="background: linear-gradient(135deg, #667eea, #764ba2); color: white; padding: 15px; text-align: left; font-size: 1rem;">닉네임</th>
-                            <th style="background: linear-gradient(135deg, #667eea, #764ba2); color: white; padding: 15px; text-align: left; font-size: 1rem; width: 120px;">기록</th>
+                            <th>순위</th>
+                            <th>닉네임</th>
+                            <th>기록</th>
                         </tr>
                     </thead>
                     <tbody id="rankingTableBody">
                         <tr>
-                            <td colspan="3" style="text-align: center; padding: 40px; color: #718096; font-size: 1.1rem;">랭킹 데이터를 불러오는 중...</td>
+                            <td colspan="3" class="rank-empty">랭킹 데이터를 불러오는 중...</td>
                         </tr>
                     </tbody>
                 </table>
             </div>
 
-            <button onclick="closeRankingModal()" style="margin-top: 20px; padding: 10px 30px; background: #4a5568; border:none; color:white; border-radius: 5px; cursor:pointer;">닫기</button>
+            <button class="modal-close" onclick="closeRankingModal()">닫기</button>
         </div>
     </div>
 
@@ -918,11 +920,12 @@
     <audio id="sfx-fixed" src="sounds/boss_fixed.mp3" preload="auto"></audio>
     <audio id="sfx-tank" src="sounds/tank_move.mp3" preload="auto"></audio>
 
-  <script src="js/crew.js?v=0.044"></script>
-  <script src="js/boss.js?v=0.044"></script>
-  <script src="js/robots.js?v=0.044"></script>
+  <script src="js/crew.js?v=0.047"></script>
+  <script src="js/boss.js?v=0.047"></script>
+  <script src="js/robots.js?v=0.047"></script>
 
   <script>
+        let bgCache = null;
             function formatTime(ms) {
                 const totalSec = Math.floor(ms / 1000);
                 const m = Math.floor(totalSec / 60);
@@ -1663,6 +1666,27 @@
             ctx.fill();
         }
 
+        // 고쳐진 로봇 그림: 종류마다 자기 모습에 초록 빛만 입혀서 보여 줌 (일반 로봇은 전용 그림)
+        const fixedTints = {};
+        function fixedImgFor(type) {
+            if (!type || type === 'normal' || typeof ROBOT_TYPES === 'undefined' || !ROBOT_TYPES[type]) return imgEnemyFixed;
+            const src = robotImg(type);
+            if (!src.complete || !src.naturalWidth) return imgEnemyFixed;
+            let c = fixedTints[type];
+            if (!c) {
+                c = document.createElement('canvas');
+                c.width = src.naturalWidth; c.height = src.naturalHeight;
+                const b = c.getContext('2d');
+                b.drawImage(src, 0, 0);
+                b.globalCompositeOperation = 'source-atop';
+                b.fillStyle = 'rgba(104, 211, 145, 0.42)';
+                b.fillRect(0, 0, c.width, c.height);
+                fixedTints[type] = c;
+            }
+            c.complete = true; c.naturalWidth = c.width; c.naturalHeight = c.height;
+            return c;
+        }
+
         // 전역 변수
         let currentProblem = null;
         let isInputFocused = false;
@@ -2001,25 +2025,32 @@
                     ctx.translate(Math.sin(t * 1.7) * 12 * k, Math.sin(t * 2.3) * 8 * k);
                 }
                 // 우주 배경 그리기
-                // 1. 깊은 우주색 배경
-                ctx.fillStyle = '#0b0d17';
-                ctx.fillRect(-20, -20, canvas.width + 40, canvas.height + 40);
+                // 배경: 성운 + 별 (크기가 바뀔 때만 한 번 그려 두고 재사용)
+                if (!bgCache || bgCache.width !== canvas.width || bgCache.height !== canvas.height) {
+                    bgCache = document.createElement('canvas');
+                    bgCache.width = canvas.width; bgCache.height = canvas.height;
+                    const b = bgCache.getContext('2d'), W = bgCache.width, H = bgCache.height;
+                    b.fillStyle = '#070a12'; b.fillRect(0, 0, W, H);
+                    const neb = (x, y, r, c) => {
+                        const g = b.createRadialGradient(x, y, 0, x, y, r);
+                        g.addColorStop(0, c); g.addColorStop(1, 'rgba(0,0,0,0)');
+                        b.fillStyle = g; b.fillRect(0, 0, W, H);
+                    };
+                    neb(W * 0.22, H * 0.18, Math.max(W, H) * 0.55, 'rgba(60, 120, 140, 0.16)');
+                    neb(W * 0.85, H * 0.8, Math.max(W, H) * 0.6, 'rgba(90, 70, 150, 0.13)');
+                    const v = b.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.35, W / 2, H / 2, Math.max(W, H) * 0.75);
+                    v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,0.45)');
+                    b.fillStyle = v; b.fillRect(0, 0, W, H);
+                }
+                ctx.drawImage(bgCache, -20, -20, canvas.width + 40, canvas.height + 40);
 
-                // 2. 별 그리기 (랜덤 위치에 별 생성)
-                // 매 프레임마다 그리면 번쩍거리므로, 미리 생성된 별 배열을 사용하거나
-                // 간단하게 랜덤 시드로 고정된 별을 그림.
-                // 여기서는 성능을 위해 단순 난수로 매번 그리지 않고,
-                // 화면 좌표 기반으로 의사 난수를 생성하여 고정된 별처럼 보이게 함.
-
-                ctx.fillStyle = '#ffffff';
-                for (let i = 0; i < 100; i++) {
-                    // 간단한 해시 함수로 좌표 고정
+                ctx.fillStyle = '#dfe8ff';
+                for (let i = 0; i < 70; i++) {
                     const x = (Math.sin(i * 123.45) * 0.5 + 0.5) * canvas.width;
                     const y = (Math.cos(i * 678.90) * 0.5 + 0.5) * canvas.height;
-                    const size = (Math.sin(i * 999) + 2) / 2; // 0.5 ~ 1.5
-                    const twinkle = Math.sin(performance.now() / 200 + i); // 반짝임
-
-                    ctx.globalAlpha = 0.5 + twinkle * 0.3;
+                    const size = (Math.sin(i * 999) + 2) / 2.4;
+                    const twinkle = Math.sin(performance.now() / 600 + i);
+                    ctx.globalAlpha = 0.35 + twinkle * 0.2;
                     ctx.beginPath();
                     ctx.arc(x, y, size, 0, Math.PI * 2);
                     ctx.fill();
@@ -2031,7 +2062,7 @@
                 // 고쳐져서 떠나는 로봇
                 this.rescues.forEach(r => {
                     ctx.globalAlpha = Math.min(1, r.life / 600);
-                    drawSpriteFit(r.boss ? imgBossFixed : imgEnemyFixed, r.x, r.y, r.h, '#68d391');
+                    drawSpriteFit(r.boss ? imgBossFixed : fixedImgFor(r.type), r.x, r.y, r.h, '#68d391');
                     ctx.font = `${r.boss ? 34 : 22}px sans-serif`;
                     ctx.fillText('💚', r.x - 12, r.y - r.h * 0.55);
                 });
@@ -2078,7 +2109,7 @@
                 // Floating Text
                 this.floatingTexts.forEach(t => {
                     ctx.globalAlpha = Math.min(1, t.life / 300);
-                    ctx.fillStyle = t.color; ctx.font = 'bold 20px Jua';
+                    ctx.fillStyle = t.color; ctx.font = 'bold 20px "Noto Sans KR", Jua, sans-serif';
                     ctx.fillText(t.text, t.x, t.y);
                 });
                 ctx.globalAlpha = 1;
@@ -2177,7 +2208,7 @@
                     x: e.x, y: e.y, vx: (Math.random() - 0.5) * (e.boss ? 12 : 5), vy: (Math.random() - 0.5) * (e.boss ? 12 : 5),
                     life: e.boss ? 700 : 350, color: i % 2 ? '#68d391' : '#f6e05e', size: e.boss ? 5 : 3
                 });
-                this.rescues.push({ x: e.x, y: e.y, h: e.radius * 2.1, boss: !!e.boss, life: e.boss ? 1800 : 900 });
+                this.rescues.push({ x: e.x, y: e.y, h: e.radius * 2.1, boss: !!e.boss, type: e.type, life: e.boss ? 1800 : 900 });
                 if (this.rescues.length > 40) this.rescues.shift();
                 this.enemies.splice(idx, 1);
                 this.stats.rescued = (this.stats.rescued || 0) + 1;

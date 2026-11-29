@@ -135,3 +135,15 @@ INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
 DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
+
+==================================================================
+4. 글꼴: Noto Sans KR (노토 산스 KR)
+==================================================================
+Loaded from Google Fonts (https://fonts.google.com/noto/specimen/Noto+Sans+KR)
+
+Copyright 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'.
+Noto is a trademark of Google LLC.
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+The full license text is the same as the one copied in section 3 above
+and is also available at: https://openfontlicense.org
