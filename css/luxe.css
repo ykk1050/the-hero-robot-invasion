@@ -294,17 +294,8 @@ body { color: var(--text); font-variant-numeric: tabular-nums; }
 #intro { position: fixed; inset: 0; z-index: 3500; display: none; background: #000; touch-action: manipulation; }
 #intro.show { display: block; }
 #intro-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #000; }
-#intro-gate {
-    position: absolute; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center;
-    background: radial-gradient(ellipse 70% 55% at 50% 40%, rgba(95, 216, 200, 0.12), transparent 70%), var(--ink);
-}
-#intro[data-phase="gate"] #intro-gate { display: flex; }
-#intro-gate .kicker { font-size: 0.72rem; letter-spacing: 0.42em; text-indent: 0.42em; color: var(--accent); }
-#intro-gate h2 { margin: 0; font-size: clamp(2rem, 6vw, 3rem); font-weight: 900; letter-spacing: -0.02em; color: var(--text); }
-#intro-play {
-    margin-top: 18px; min-height: 52px; padding: 12px 40px; border: 1px solid var(--line-2); border-radius: 999px; cursor: pointer;
-    background: rgba(255, 255, 255, 0.05); color: var(--text); font-size: 1.05rem; font-weight: 500; animation: intro-blink 2.4s ease-in-out infinite;
-}
+#intro-loop { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #000; opacity: 0; pointer-events: none; }
+#intro-loop.on { opacity: 1; }
 #intro-skip {
     position: absolute; top: calc(14px + env(safe-area-inset-top)); right: calc(14px + env(safe-area-inset-right)); z-index: 2;
     min-width: 88px; min-height: 44px; padding: 8px 18px; border-radius: 999px; cursor: pointer;
