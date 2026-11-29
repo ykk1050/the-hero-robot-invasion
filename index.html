@@ -659,7 +659,7 @@
         }
         #start-screen .credit-line a { color: #4fd1c5; }
     </style>
-    <link rel="stylesheet" href="css/luxe.css?v=0.050">
+    <link rel="stylesheet" href="css/luxe.css?v=0.051">
     <script src="version.js"></script>
 </head>
  <body>
@@ -791,8 +791,8 @@
 
     <!-- 인트로 영상 (처음 한 번. 건너뛰기 가능, 끝나면 마지막 장면 반복) -->
     <div id="intro" class="show" role="dialog" aria-label="인트로 영상">
-        <video id="intro-video" playsinline webkit-playsinline preload="auto" src="media/intro.mp4?v=0.050"></video>
-        <video id="intro-loop" playsinline webkit-playsinline muted loop preload="auto" src="media/intro_loop.mp4?v=0.050"></video>
+        <video id="intro-video" playsinline webkit-playsinline preload="auto" src="media/intro.mp4?v=0.051"></video>
+        <video id="intro-loop" playsinline webkit-playsinline muted loop preload="auto" src="media/intro_loop.mp4?v=0.051"></video>
         <button type="button" id="intro-skip">건너뛰기</button>
         <div id="intro-hint">계속하려면 아무 조작이나 하세요</div>
         <div id="intro-confirm">
@@ -815,7 +815,6 @@
         <div id="crew-picker"></div>
         <div id="crew-guide"></div>
         <button class="start-btn" onclick="checkNameAndStart()">작전 개시</button>
-        <button type="button" id="intro-replay" class="intro-replay" onclick="startIntro()">인트로 다시 보기</button>
         <div class="credit-line">
             Created by gamtudyssam using AI · <span class="version-text"></span>
             · <a href="credits.html" target="_blank" rel="noopener">출처와 라이선스</a>
@@ -938,9 +937,9 @@
     <audio id="sfx-fixed" src="sounds/boss_fixed.mp3" preload="auto"></audio>
     <audio id="sfx-tank" src="sounds/tank_move.mp3" preload="auto"></audio>
 
-  <script src="js/crew.js?v=0.050"></script>
-  <script src="js/boss.js?v=0.050"></script>
-  <script src="js/robots.js?v=0.050"></script>
+  <script src="js/crew.js?v=0.051"></script>
+  <script src="js/boss.js?v=0.051"></script>
+  <script src="js/robots.js?v=0.051"></script>
 
   <script>
         let bgCache = null;
@@ -2511,7 +2510,6 @@
             introSet('off');
             introEl.classList.remove('show');
             try { introVideo.pause(); introLoop.pause(); } catch (e) {}
-            store.setItem('introSeen', '1');
             if (!introShownNotice) { introShownNotice = true; showNotice(); }
         }
         let introLooped = false;   // 마지막 장면 반복에 들어가면 소리는 다시 나지 않음
@@ -2565,8 +2563,8 @@
             if (introPhase === 'loop') finishIntro();
             else if (introPhase === 'confirm' && ev.key === 'Escape') playIntro();
         });
-        // 이미 본 기기, 시험(?ranktest=1), 자동 점검 봇(webdriver)에서는 바로 시작 화면으로
-        if (store.getItem('introSeen') === '1' || RANK_TEST || /[?&]nointro=1/.test(location.search) || navigator.webdriver) {
+        // 게임에 들어올 때마다 항상 인트로를 보여 줌 (자동 점검 봇·시험 주소 ?ranktest=1, ?nointro=1만 건너뜀)
+        if (RANK_TEST || /[?&]nointro=1/.test(location.search) || navigator.webdriver) {
             introSet('off');
             introEl.classList.remove('show');
             introShownNotice = true;
